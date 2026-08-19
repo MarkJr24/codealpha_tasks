@@ -1,0 +1,79 @@
+=============================================================================
+DISEASE PREDICTION FROM MEDICAL DATA - AUTOMATED TEST EXECUTION REPORT
+=============================================================================
+Execution Timestamp : 2026-08-19
+Test Framework      : pytest 9.1.1 (Python 3.13)
+Target Directory    : tests/
+=============================================================================
+
+SUMMARY STATISTICS:
+-----------------------------------------------------------------------------
+Total Tests Executed : 38
+Total Tests Passed   : 38
+Total Tests Failed   : 0
+Execution Status     : 100% PASSED (OK)
+Total Execution Time : 2.48 seconds
+
+-----------------------------------------------------------------------------
+TEST SUITE BREAKDOWN BY MODULE:
+-----------------------------------------------------------------------------
+
+1. Data Preprocessing Pipeline (tests/test_preprocessing.py) - 7 Tests
+   • test_raw_dataset_loading                     : PASSED
+   • test_expected_feature_columns                : PASSED (All 30 clinical features + target)
+   • test_missing_values_and_duplicate_handling   : PASSED (0 missing values, 0 duplicates)
+   • test_stratified_train_test_split             : PASSED (455 train, 114 test, balanced ratio)
+   • test_processed_files_exist_and_valid         : PASSED (Persisted CSV integrity verified)
+   • test_scaler_loading_and_transformation       : PASSED (StandardScaler loaded from models/)
+   • test_no_data_leakage                         : PASSED (Scaler mean matches X_train strictly)
+
+2. Model Discovery and Loading (tests/test_model_loading.py) - 7 Tests
+   • test_best_tuned_model_tracking_file          : PASSED (Identifies Support Vector Machine)
+   • test_best_tuned_model_artifact_exists        : PASSED (models/tuned/svm_tuned.pkl verified)
+   • test_load_best_model_succeeds                : PASSED (Exposes .predict API)
+   • test_scaler_artifact_exists_and_loads        : PASSED (30 feature transformation mean)
+   • test_feature_metadata_specification          : PASSED (Canonical ordered feature list)
+   • test_class_names_specification               : PASSED (0: Malignant, 1: Benign)
+   • test_pipeline_components_bundle              : PASSED (Thread-safe cached dictionary)
+
+3. Prediction Pipeline & Sanitization (tests/test_prediction.py) - 11 Tests
+   • test_valid_dict_prediction                   : PASSED (Returns valid probabilities and confidence)
+   • test_valid_list_and_array_prediction         : PASSED (Handles 1D lists and numpy arrays)
+   • test_sample_patient_profiles                 : PASSED (Patient A -> Malignant, Patient B -> Benign)
+   • test_raw_dataset_samples                     : PASSED (Evaluates real unscaled biopsy cases)
+   • test_missing_features_rejected               : PASSED (Raises descriptive ValueError)
+   • test_nan_values_rejected                     : PASSED (Raises ValueError on NaN/None)
+   • test_incorrect_feature_count_rejected        : PASSED (Rejects != 30 features)
+   • test_non_numeric_values_rejected             : PASSED (Raises TypeError on invalid strings)
+   • test_negative_measurements_rejected          : PASSED (Enforces non-negative physical bounds)
+   • test_unsupported_data_format                 : PASSED (Rejects invalid container types)
+   • test_formatted_prediction_output             : PASSED (Formatted CLI summary text)
+
+4. Streamlit App Helper Components (tests/test_app_components.py) - 4 Tests
+   • test_load_summary_metrics                    : PASSED (Dynamically loads 98.25% Acc, 0.9861 F1)
+   • test_feature_config_integrity                : PASSED (All 30 inputs have units, bounds, tooltips)
+   • test_custom_css_string                       : PASSED (Custom Plus Jakarta Sans CSS verified)
+   • test_sample_patient_profiles_completeness    : PASSED (Profiles contain complete 30-feature vectors)
+
+5. End-to-End Integration Suite (tests/test_integration.py) - 9 Tests
+   • test_pipeline_components_loaded              : PASSED
+   • test_sample_patient_malignant_prediction     : PASSED
+   • test_sample_patient_benign_prediction        : PASSED
+   • test_raw_clinical_patient_prediction         : PASSED
+   • test_missing_feature_validation_error        : PASSED
+   • test_non_numeric_validation_error            : PASSED
+   • test_negative_physical_measurement_error     : PASSED
+   • test_incorrect_feature_count_error           : PASSED
+   • test_metrics_json_integrity                  : PASSED
+
+-----------------------------------------------------------------------------
+KEY OBSERVATIONS & VERIFICATIONS:
+-----------------------------------------------------------------------------
+1. Zero Data Leakage Confirmed: Preprocessing verification mathematically proves
+   StandardScaler parameters (mean_ and scale_) were fitted exclusively on X_train.
+2. Clinical Safety & Strict Input Sanitization: Invalid physical bounds (e.g. negative
+   tumor radius) and non-numeric inputs are rejected immediately with descriptive errors.
+3. Model Consistency: The production pipeline automatically binds the top tuned model
+   (Linear SVM, C=0.1) yielding 98.25% Test Accuracy, 0.9861 F1-score, and 0.9937 ROC-AUC.
+4. Reproducibility: All tests are fully automated and reproducible via `pytest -v`.
+=============================================================================

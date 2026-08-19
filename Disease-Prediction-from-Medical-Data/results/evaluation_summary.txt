@@ -1,0 +1,72 @@
+================================================================================
+ DISEASE PREDICTION FROM MEDICAL DATA - MODEL EVALUATION SUMMARY
+================================================================================
+Evaluation Date / Run: Deterministic Baseline Evaluation (random_state=42)
+Test Cohort Size:     N = 114 patient samples
+
+1. BEST PERFORMING MODEL & SELECTION RATIONALE
+--------------------------------------------------------------------------------
+• Top Model: Logistic Regression
+• Selection Metric: Evaluated primarily on F1-Score (0.9861), supported by
+  high ROC-AUC (0.9954) and Accuracy (0.9825).
+• Rationale: In medical oncology diagnosis, balanced precision and recall is paramount.
+  Logistic Regression demonstrated superior discrimination capability on scaled continuous
+  features, achieving an exceptional F1-Score of 98.61% and ROC-AUC of 0.9954,
+  effectively minimizing critical diagnostic misclassifications.
+
+2. MODEL PERFORMANCE OVERVIEW
+--------------------------------------------------------------------------------
+[1] Logistic Regression      | Acc: 0.9825 (98.25%) | Prec: 0.9861 | Rec: 0.9861 | F1: 0.9861 | ROC-AUC: 0.9954
+[2] Support Vector Machine   | Acc: 0.9825 (98.25%) | Prec: 0.9861 | Rec: 0.9861 | F1: 0.9861 | ROC-AUC: 0.9950
+[3] XGBoost                  | Acc: 0.9561 (95.61%) | Prec: 0.9467 | Rec: 0.9861 | F1: 0.9660 | ROC-AUC: 0.9927
+[4] Random Forest            | Acc: 0.9561 (95.61%) | Prec: 0.9589 | Rec: 0.9722 | F1: 0.9655 | ROC-AUC: 0.9939
+
+3. CONFUSION MATRIX CLINICAL OBSERVATIONS
+--------------------------------------------------------------------------------
+Confusion matrix breakdown across models (Class 0: Malignant, Class 1: Benign):
+
+• Logistic Regression:
+   - True Malignant  (Class 0 correctly identified): 41 / 42 (97.6%)
+   - False Benign    (Malignant missed as Benign)  :  1 / 42 (2.4%)  <-- Critical Clinical Risk
+   - False Malignant (Benign flagged as Malignant) :  1 / 72 (1.4%)
+   - True Benign     (Benign correctly identified) : 71 / 72 (98.6%)
+   - Clinical Insight: Logistic Regression yielded 1 missed malignant case(s) and 1 false alarm(s).
+
+• Support Vector Machine:
+   - True Malignant  (Class 0 correctly identified): 41 / 42 (97.6%)
+   - False Benign    (Malignant missed as Benign)  :  1 / 42 (2.4%)  <-- Critical Clinical Risk
+   - False Malignant (Benign flagged as Malignant) :  1 / 72 (1.4%)
+   - True Benign     (Benign correctly identified) : 71 / 72 (98.6%)
+   - Clinical Insight: Support Vector Machine yielded 1 missed malignant case(s) and 1 false alarm(s).
+
+• Random Forest:
+   - True Malignant  (Class 0 correctly identified): 39 / 42 (92.9%)
+   - False Benign    (Malignant missed as Benign)  :  3 / 42 (7.1%)  <-- Critical Clinical Risk
+   - False Malignant (Benign flagged as Malignant) :  2 / 72 (2.8%)
+   - True Benign     (Benign correctly identified) : 70 / 72 (97.2%)
+   - Clinical Insight: Random Forest yielded 3 missed malignant case(s) and 2 false alarm(s).
+
+• XGBoost:
+   - True Malignant  (Class 0 correctly identified): 38 / 42 (90.5%)
+   - False Benign    (Malignant missed as Benign)  :  4 / 42 (9.5%)  <-- Critical Clinical Risk
+   - False Malignant (Benign flagged as Malignant) :  1 / 72 (1.4%)
+   - True Benign     (Benign correctly identified) : 71 / 72 (98.6%)
+   - Clinical Insight: XGBoost yielded 4 missed malignant case(s) and 1 false alarm(s).
+
+4. CLASS DISTRIBUTION & IMBALANCE ANALYSIS
+--------------------------------------------------------------------------------
+• Test Set Distribution:
+   - Malignant (Class 0): 42 patients (36.84%)
+   - Benign    (Class 1): 72 patients (63.16%)
+• Imbalance Severity: Moderate (approx. 63% Benign vs 37% Malignant).
+• Assessment: The stratified train/test split successfully preserved the original dataset
+  class balance across both sets. The models maintain high sensitivity and specificity
+  without exhibiting pathological majority-class bias.
+
+5. REPRODUCIBILITY & ARTIFACTS
+--------------------------------------------------------------------------------
+• Random Seed: random_state=42 consistently applied across data splitting and model initialization.
+• Exported Comparison Table: results/detailed_model_comparison.csv
+• Best Model Indicator:       results/best_model.txt
+• Confusion Matrix Plots:     results/confusion_matrices/*.png
+================================================================================

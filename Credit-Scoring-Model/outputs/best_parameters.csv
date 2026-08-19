@@ -1,0 +1,4 @@
+Model,Best_Parameters,Best_CV_ROC_AUC,Search_Method
+Logistic Regression,"{'C': 0.05, 'class_weight': None, 'solver': 'lbfgs'}",0.7819,GridSearchCV
+Decision Tree,"{'class_weight': None, 'criterion': 'gini', 'max_depth': 7, 'min_samples_leaf': 15, 'min_samples_split': 50}",0.7247,GridSearchCV
+Random Forest,"{'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 2, 'max_features': 'sqrt', 'max_depth': 10, 'class_weight': 'balanced_subsample'}",0.7993,RandomizedSearchCV
